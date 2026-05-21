@@ -1,0 +1,46 @@
+{
+  "name": "helloworld",
+  "displayName": "Markdown Extended Pro",
+  "description": "Custom styles and containers for Markdown",
+  "version": "0.0.1",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.121.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "markdown.previewStyles": [
+      "./styles/github-style.css"
+    ],
+    "markdown.previewScripts": [
+      "./scripts/preview.js"
+    ],
+    "markdown.markdownItPlugins": true
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^12.2.3",
+    "@types/markdown-it-container": "^2.0.9",
+    "@types/markdown-it-emoji": "^2.0.2",
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.90.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "markdown-it-container": "^3.0.0",
+    "markdown-it-emoji": "^2.0.2"
+  }
+}
